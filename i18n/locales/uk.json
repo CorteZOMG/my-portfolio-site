@@ -1,0 +1,18 @@
+{
+  "about": {
+    "title": "Про мене",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+  },
+  "skills": {
+    "title": "Навички",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+  },
+  "projects": {
+    "title": "Проєкти",
+    "description": "Огляд моїх нещодавніх робіт."
+  },
+  "language": {
+    "en": "English",
+    "uk": "Українська"
+  }
+}
