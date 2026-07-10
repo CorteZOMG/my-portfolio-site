@@ -2,12 +2,7 @@
   <div>
     <HeroSection />
 
-    <section class="section skills-section">
-      <div class="container">
-        <h2 class="text-gradient">{{ $t('skills.title') }}</h2>
-        <p>{{ $t('skills.description') }}</p>
-      </div>
-    </section>
+    <SkillsSection />
 
     <section class="section projects-section">
       <div class="container">
