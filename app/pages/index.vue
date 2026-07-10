@@ -4,12 +4,7 @@
 
     <SkillsSection />
 
-    <section class="section projects-section">
-      <div class="container">
-        <h2 class="text-gradient">{{ $t('projects.title') }}</h2>
-        <p>{{ $t('projects.description') }}</p>
-      </div>
-    </section>
+    <ProjectsCarousel />
   </div>
 </template>
 

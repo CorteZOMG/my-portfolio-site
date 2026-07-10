@@ -1,0 +1,31 @@
+[
+  {
+    "id": "zakhyst-khm",
+    "title": "Zakhyst Khm - Volunteer Organization Platform",
+    "description": "A comprehensive, multilingual corporate website and CMS built for a volunteer organization. Developed under the mentorship of a team lead, focusing on scalable architecture and modular content management.",
+    "architecture": "Laravel MVC with Blade templates. Features a custom CMS for managing dynamic content such as news, team members, and partners. Utilizes a robust localization system for English and Ukrainian languages.",
+    "dbSchema": "Core entities include Services, Team Members, News Articles, Partners, and Hero Banners. Features advanced schema designs like polymorphic translations, soft deletes, and specialized columns for tracking image variants (mobile/desktop) and video paths.",
+    "highlights": [
+      "Custom CMS with role-based access",
+      "Multilingual content architecture",
+      "Dynamic media handling and optimization",
+      "Responsive UI built with Tailwind CSS"
+    ],
+    "image": "zakhyst-khm-skeleton"
+  },
+  {
+    "id": "file-storage-app",
+    "title": "Cloud File Storage App",
+    "description": "A robust file storage and sharing application built as an apprenticeship test task. Demonstrates full-stack capabilities by implementing both a Laravel Blade monolith and a decoupled Nuxt.js frontend.",
+    "architecture": "RESTful API built with Laravel 13 running in a Dockerized environment (PHP-FPM, Nginx, MySQL). Frontend was implemented twice to showcase versatility: first as a server-rendered Blade application, then as a modern Single Page Application using Nuxt.js.",
+    "dbSchema": "Focuses on high-performance file tracking. Key tables include Users, Files (with soft deletes and view counts), Personal Access Tokens (API authentication), and Share Links. Designed to handle relational integrity and secure file access.",
+    "highlights": [
+      "Secure file uploading and serving",
+      "Shareable links with view tracking",
+      "Dockerized microservices environment",
+      "Decoupled architecture (Nuxt.js + Laravel API)",
+      "Strict code quality rules (PHPStan Level 5, PSR-12)"
+    ],
+    "image": "file-storage-skeleton"
+  }
+]
