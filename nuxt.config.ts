@@ -9,7 +9,7 @@ export default defineNuxtConfig({
       { code: 'en', language: 'en-US', file: 'en.json', name: 'English' },
       { code: 'uk', language: 'uk-UA', file: 'uk.json', name: 'Українська' }
     ],
-    langDir: 'i18n/locales/',
+    langDir: 'locales/',
     lazy: true,
     defaultLocale: 'en',
     strategy: 'prefix_except_default',

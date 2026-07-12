@@ -2,13 +2,13 @@
   <section class="section hero-section">
     <div class="container hero-container">
       <div class="hero-content">
-        <h1 class="hero-title text-gradient">{{ $t('about.title') }}</h1>
+        <h1 class="hero-title">{{ $t('about.title') }}</h1>
         <p class="hero-description">{{ $t('about.description') }}</p>
       </div>
       <div class="hero-visual">
         <div class="photo-skeleton">
           <!-- Placeholder for user's photo -->
-          <div class="skeleton-pulse"></div>
+          <span class="skeleton-text">PHOTO</span>
         </div>
       </div>
     </div>
@@ -17,14 +17,12 @@
 
 <style scoped>
 .hero-section {
-  min-height: calc(100vh - 80px); /* Adjust for header */
-  display: flex;
-  align-items: center;
+  padding: 6rem 0;
 }
 
 .hero-container {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 4rem;
 }
@@ -34,71 +32,43 @@
 }
 
 .hero-title {
-  font-size: clamp(3rem, 5vw, 5rem);
-  font-weight: 800;
+  font-size: 3rem;
+  font-weight: 700;
   margin-bottom: 1.5rem;
-  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .hero-description {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   color: var(--text-secondary);
-  line-height: 1.8;
+  line-height: 1.6;
   max-width: 600px;
 }
 
 .hero-visual {
-  flex: 1;
-  display: flex;
-  justify-content: center;
+  flex: 0 0 250px;
 }
 
 .photo-skeleton {
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 0 40px rgba(99, 102, 241, 0.1);
+  width: 250px;
+  height: 250px;
+  background-color: var(--border-color);
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.photo-skeleton::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.05),
-    transparent
-  );
-  animation: loading 1.5s infinite;
-}
-
-@keyframes loading {
-  100% {
-    left: 200%;
-  }
+.skeleton-text {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
 }
 
 @media (max-width: 768px) {
   .hero-container {
     flex-direction: column-reverse;
-    text-align: center;
-  }
-  
-  .hero-description {
-    margin: 0 auto;
-  }
-  
-  .photo-skeleton {
-    width: 250px;
-    height: 250px;
   }
 }
 </style>

@@ -1,14 +1,14 @@
 <template>
   <div class="layout-wrapper">
-    <header class="header glass-panel">
+    <header class="header">
       <div class="container header-content">
-        <div class="logo text-gradient">AL.</div>
+        <div class="logo">AL.</div>
         <div class="lang-switcher">
           <button 
             @click="setLocale('en')" 
             :class="{ active: locale === 'en' }"
           >EN</button>
-          <span class="divider">|</span>
+          <span class="divider">/</span>
           <button 
             @click="setLocale('uk')" 
             :class="{ active: locale === 'uk' }"
@@ -23,7 +23,7 @@
 
     <footer class="footer">
       <div class="container">
-        <p>&copy; {{ new Date().getFullYear() }} Artem Lychak. All rights reserved.</p>
+        <p>&copy; {{ new Date().getFullYear() }} Artem Lychak.</p>
       </div>
     </footer>
   </div>
@@ -41,16 +41,9 @@ const { locale, setLocale } = useI18n()
 }
 
 .header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  padding: 1rem 0;
-  border-radius: 0;
-  border-top: none;
-  border-left: none;
-  border-right: none;
+  padding: 2rem 0;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .header-content {
@@ -60,9 +53,9 @@ const { locale, setLocale } = useI18n()
 }
 
 .logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.05em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .lang-switcher {
@@ -70,7 +63,6 @@ const { locale, setLocale } = useI18n()
   gap: 0.5rem;
   align-items: center;
   font-size: 0.9rem;
-  font-weight: 600;
 }
 
 .lang-switcher button {
@@ -78,30 +70,30 @@ const { locale, setLocale } = useI18n()
   border: none;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: color 0.3s ease;
-  font-weight: 600;
+  font-weight: 500;
+  padding: 0;
+  font-size: 0.9rem;
 }
 
 .lang-switcher button:hover,
 .lang-switcher button.active {
   color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .divider {
-  color: var(--text-secondary);
-  opacity: 0.5;
+  color: var(--border-color);
 }
 
 main {
   flex: 1;
-  padding-top: 80px; /* offset for fixed header */
 }
 
 .footer {
   padding: 2rem 0;
-  text-align: center;
+  text-align: left;
   color: var(--text-secondary);
-  font-size: 0.9rem;
-  border-top: 1px solid var(--glass-border);
+  font-size: 0.85rem;
 }
 </style>

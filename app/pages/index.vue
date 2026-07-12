@@ -4,7 +4,7 @@
 
     <SkillsSection />
 
-    <ProjectsCarousel />
+    <ProjectsList />
   </div>
 </template>
 
