@@ -2,7 +2,7 @@
   <div class="layout-wrapper">
     <header class="header">
       <div class="container header-content">
-        <div class="logo">AL.</div>
+        <div class="logo">Portfolio</div>
         <div class="lang-switcher">
           <button 
             @click="setLocale('en')" 

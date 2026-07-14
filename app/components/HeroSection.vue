@@ -6,14 +6,38 @@
         <p class="hero-description">{{ $t('about.description') }}</p>
       </div>
       <div class="hero-visual">
-        <div class="photo-skeleton">
-          <!-- Placeholder for user's photo -->
-          <span class="skeleton-text">PHOTO</span>
+        <div class="photo-wrapper" :class="{ 'is-loaded': isLoaded, 'is-error': hasError }">
+          <img 
+            ref="photoRef"
+            src="/images/pfp.png"
+            alt="Me" 
+            class="hero-photo" 
+            @load="onImageLoad"
+            @error="hasError = true"
+          />
         </div>
       </div>
     </div>
   </section>
 </template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+
+const isLoaded = ref(false)
+const hasError = ref(false)
+const photoRef = ref(null)
+
+const onImageLoad = () => {
+  isLoaded.value = true
+}
+
+onMounted(() => {
+  if (photoRef.value && photoRef.value.complete) {
+    onImageLoad()
+  }
+})
+</script>
 
 <style scoped>
 .hero-section {
@@ -43,27 +67,41 @@
   color: var(--text-secondary);
   line-height: 1.6;
   max-width: 600px;
+  white-space: pre-line;
 }
 
 .hero-visual {
   flex: 0 0 250px;
 }
 
-.photo-skeleton {
+.photo-wrapper {
   width: 250px;
   height: 250px;
+  border-radius: 100%;
   background-color: var(--border-color);
-  border-radius: var(--border-radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
+  position: relative;
 }
 
-.skeleton-text {
-  font-size: 0.8rem;
-  letter-spacing: 2px;
-  color: var(--text-secondary);
-  text-transform: uppercase;
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photo-wrapper.is-loaded {
+  background-color: transparent;
+}
+
+.photo-wrapper.is-loaded .hero-photo {
+  opacity: 1;
+}
+
+.photo-wrapper.is-error .hero-photo {
+  display: none; 
 }
 
 @media (max-width: 768px) {

@@ -1,31 +1,58 @@
 [
   {
     "id": "zakhyst-khm",
-    "title": "Zakhyst Khm - Volunteer Organization Platform",
-    "description": "A comprehensive, multilingual corporate website and CMS built for a volunteer organization. Developed under the mentorship of a team lead, focusing on scalable architecture and modular content management.",
-    "architecture": "Laravel MVC with Blade templates. Features a custom CMS for managing dynamic content such as news, team members, and partners. Utilizes a robust localization system for English and Ukrainian languages.",
-    "dbSchema": "Core entities include Services, Team Members, News Articles, Partners, and Hero Banners. Features advanced schema designs like polymorphic translations, soft deletes, and specialized columns for tracking image variants (mobile/desktop) and video paths.",
-    "highlights": [
-      "Custom CMS with role-based access",
-      "Multilingual content architecture",
-      "Dynamic media handling and optimization",
-      "Responsive UI built with Tailwind CSS"
-    ],
-    "image": "zakhyst-khm-skeleton"
+    "en": {
+      "title": "Vetspace - Volunteer Organization Platform",
+      "description": "A comprehensive, multilingual corporate website and CMS built for a volunteer organization. Developed under the mentorship of a team lead, focusing on scalable architecture and modular content management.",
+      "architecture": "Laravel MVC with Blade templates. Features a custom CMS for managing dynamic content such as news, team members, and partners. Utilizes a robust localization system for English and Ukrainian languages.",
+      "dbSchema": "Core entities include Services, Team Members, News Articles, Partners, and Hero Banners. Features advanced schema designs like polymorphic translations, soft deletes, and specialized columns for tracking image variants (mobile/desktop) and video paths.",
+      "highlights": [
+        "Custom CMS with role-based access",
+        "Multilingual content architecture",
+        "Dynamic media handling and optimization",
+        "Responsive UI built with Tailwind CSS"
+      ]
+    },
+    "uk": {
+      "title": "Vetspace - Платформа для волонтерської організації",
+      "description": "Комплексний багатомовний корпоративний вебсайт та CMS для волонтерської організації. Розроблено під керівництвом team lead'а з фокусом на масштабовану архітектуру та модульне управління контентом.",
+      "architecture": "Laravel MVC з шаблонізатором Blade. Містить кастомну CMS для управління динамічним контентом, таким як новини, члени команди та партнери. Використовує надійну систему локалізації для англійської та української мов.",
+      "dbSchema": "Основні сутності включають: Services, Team Members, News Articles, Partners та Hero Banners. Використовуються складні структури БД: поліморфні переклади, м'яке видалення (soft deletes) та спеціалізовані колонки для відстеження варіантів зображень (мобільні/десктопні) і шляхів до відео.",
+      "highlights": [
+        "Кастомна CMS з доступом на основі ролей",
+        "Багатомовна архітектура контенту",
+        "Динамічна обробка та оптимізація медіа",
+        "Адаптивний UI створений за допомогою Tailwind CSS"
+      ]
+    }
   },
   {
     "id": "file-storage-app",
-    "title": "Cloud File Storage App",
-    "description": "A robust file storage and sharing application built as an apprenticeship test task. Demonstrates full-stack capabilities by implementing both a Laravel Blade monolith and a decoupled Nuxt.js frontend.",
-    "architecture": "RESTful API built with Laravel 13 running in a Dockerized environment (PHP-FPM, Nginx, MySQL). Frontend was implemented twice to showcase versatility: first as a server-rendered Blade application, then as a modern Single Page Application using Nuxt.js.",
-    "dbSchema": "Focuses on high-performance file tracking. Key tables include Users, Files (with soft deletes and view counts), Personal Access Tokens (API authentication), and Share Links. Designed to handle relational integrity and secure file access.",
-    "highlights": [
-      "Secure file uploading and serving",
-      "Shareable links with view tracking",
-      "Dockerized microservices environment",
-      "Decoupled architecture (Nuxt.js + Laravel API)",
-      "Strict code quality rules (PHPStan Level 5, PSR-12)"
-    ],
-    "image": "file-storage-skeleton"
+    "en": {
+      "title": "Cloud File Storage App",
+      "description": "A robust file storage and sharing application built as an apprenticeship test task. Demonstrates full-stack capabilities by implementing both a Laravel Blade monolith and a decoupled Nuxt.js frontend.",
+      "architecture": "RESTful API built with Laravel 13 running in a Dockerized environment (PHP-FPM, Nginx, MySQL). Frontend was implemented twice to showcase versatility: first as a server-rendered Blade application, then as a modern Single Page Application using Nuxt.js.",
+      "dbSchema": "Focuses on high-performance file tracking. Key tables include Users, Files (with soft deletes and view counts), Personal Access Tokens (API authentication), and Share Links. Designed to handle relational integrity and secure file access.",
+      "highlights": [
+        "Secure file uploading and serving",
+        "Shareable links with view tracking",
+        "Dockerized microservices environment",
+        "Decoupled architecture (Nuxt.js + Laravel API)",
+        "Strict code quality rules (PHPStan Level 5, PSR-12)"
+      ]
+    },
+    "uk": {
+      "title": "Хмарне сховище файлів",
+      "description": "Надійний застосунок для зберігання та обміну файлами, створений як тестове завдання під час стажування. Демонструє навички full-stack розробки завдяки реалізації моноліту на Laravel Blade та окремого фронтенду на Nuxt.js.",
+      "architecture": "RESTful API на Laravel 13 у Docker-середовищі (PHP-FPM, Nginx, MySQL). Фронтенд був реалізований двічі для демонстрації універсальності: спочатку як Blade-застосунок з рендерингом на сервері, а потім як сучасний SPA за допомогою Nuxt.js.",
+      "dbSchema": "Фокус на високопродуктивному відстеженні файлів. Основні таблиці: Users, Files (з м'яким видаленням та лічильником переглядів), Personal Access Tokens (автентифікація API) та Share Links. Спроєктовано для забезпечення реляційної цілісності та безпечного доступу до файлів.",
+      "highlights": [
+        "Безпечне завантаження та роздача файлів",
+        "Посилання для поширення з відстеженням переглядів",
+        "Docker мікросервіси",
+        "Розділена архітектура (Nuxt.js + Laravel API)",
+        "Суворі правила якості коду (PHPStan Level 5, PSR-12)"
+      ]
+    }
   }
 ]

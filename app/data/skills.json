@@ -1,0 +1,39 @@
+[
+  {
+    "category": "Backend Development",
+    "items": [
+      "PHP",
+      "Laravel",
+      "RESTful APIs",
+      "OOP / SOLID",
+      "Testing (PHPUnit / Pest)"
+    ]
+  },
+  {
+    "category": "Frontend Development",
+    "items": [
+      "JavaScript",
+      "Vue.js",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "category": "Databases & Caching",
+    "items": [
+      "MySQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Firebase",
+      "Redis"
+    ]
+  },
+  {
+    "category": "DevOps & Tools",
+    "items": [
+      "Git",
+      "Docker",
+      "CI/CD (GitHub Actions)"
+    ]
+  }
+]

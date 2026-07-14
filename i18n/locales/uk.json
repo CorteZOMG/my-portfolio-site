@@ -1,15 +1,17 @@
 {
   "about": {
     "title": "Про мене",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    "description": "Я випускник Хмельницького політехнічного коледжу за спеціальністю «Інженерія програмного забезпечення» з практичним досвідом веб-розробки (Laravel, Vue.js).\n\nЯ пройшов 2-місячне стажування (у компанії Snotor) під керівництвом senior-розробника. Я вільно володію англійською мовою (рівень B2), що дозволяє мені легко співпрацювати в міжнародних командах.\n\nМоя головна мета — архітектура та розробка сучасних, високопродуктивних програмних рішень."
   },
   "skills": {
     "title": "Навички",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    "description": "Ось перелік мого технічного стеку та інструментів, які я використовую для створення застосунків."
   },
   "projects": {
     "title": "Проєкти",
-    "description": "Огляд моїх нещодавніх робіт."
+    "description": "Огляд моїх нещодавніх робіт.",
+    "architecture": "Архітектура",
+    "dbSchema": "Схема БД"
   },
   "language": {
     "en": "English",

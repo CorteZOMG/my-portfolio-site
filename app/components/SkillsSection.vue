@@ -8,14 +8,21 @@
 
       <div class="skills-list">
         <ul>
-          <li v-for="i in 5" :key="i">
-            <strong>Skill Area {{ i }}:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          <li v-for="(skillGroup, index) in skills" :key="index">
+            <strong>{{ skillGroup.category }}:</strong> {{ skillGroup.items.join(', ') }}
           </li>
         </ul>
       </div>
     </div>
   </section>
 </template>
+
+<script setup>
+import { ref } from 'vue'
+import skillsData from '~/data/skills.json'
+
+const skills = ref(skillsData)
+</script>
 
 <style scoped>
 .section-header {

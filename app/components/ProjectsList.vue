@@ -7,33 +7,44 @@
       </div>
 
       <div class="projects-list">
-        <div class="project-item" v-for="project in projects" :key="project.id">
-          <div class="project-video-wrapper">
-            <div class="video-skeleton">
-              <span class="skeleton-text">16:9 VIDEO / GIF PLACEHOLDER</span>
-            </div>
+        <div class="project-item" v-for="(project, index) in projects" :key="project.id">
+          
+          <div class="project-video-wrapper" :class="{ 'is-loaded': loadedMedia[project.id], 'is-error': mediaErrors[project.id] }">
+            <img 
+              :src="`/videos/${project.id}-demo.gif`" 
+              :alt="`${project.title} Demo`"
+              class="project-media"
+              @load="setLoaded(project.id, 'media')"
+              @error="setError(project.id, 'media')"
+            />
           </div>
           
           <div class="project-content">
-            <h3 class="project-title">{{ project.title }}</h3>
-            <p class="project-description">{{ project.description }}</p>
+            <h3 class="project-title">{{ project[locale].title }}</h3>
+            <p class="project-description">{{ project[locale].description }}</p>
             
             <div class="project-details">
               <div class="detail-block">
-                <h4>Architecture</h4>
-                <p>{{ project.architecture }}</p>
+                <h4>{{ $t('projects.architecture') }}</h4>
+                <p>{{ project[locale].architecture }}</p>
               </div>
               <div class="detail-block">
-                <h4>Database Schema</h4>
-                <p>{{ project.dbSchema }}</p>
-                <div class="er-diagram-skeleton">
-                  <span class="skeleton-text">ER DIAGRAM PLACEHOLDER</span>
+                <h4>{{ $t('projects.dbSchema') }}</h4>
+                <p>{{ project[locale].dbSchema }}</p>
+                <div class="er-diagram-wrapper" :class="{ 'is-loaded': loadedER[project.id], 'is-error': erErrors[project.id] }">
+                  <img 
+                    :src="`/images/${project.id}-er.png`" 
+                    :alt="`${project[locale].title} ER Diagram`"
+                    class="project-er"
+                    @load="setLoaded(project.id, 'er')"
+                    @error="setError(project.id, 'er')"
+                  />
                 </div>
               </div>
             </div>
 
             <div class="project-tags">
-              <span class="tag" v-for="(highlight, i) in project.highlights" :key="i">
+              <span class="tag" v-for="(highlight, i) in project[locale].highlights" :key="i">
                 {{ highlight }}
               </span>
             </div>
@@ -46,9 +57,27 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import projectsData from '~/data/projects.json'
 
+const { locale } = useI18n()
 const projects = ref(projectsData)
+
+// Track loading state by project ID
+const loadedMedia = ref({})
+const mediaErrors = ref({})
+const loadedER = ref({})
+const erErrors = ref({})
+
+const setLoaded = (id, type) => {
+  if (type === 'media') loadedMedia.value[id] = true
+  if (type === 'er') loadedER.value[id] = true
+}
+
+const setError = (id, type) => {
+  if (type === 'media') mediaErrors.value[id] = true
+  if (type === 'er') erErrors.value[id] = true
+}
 </script>
 
 <style scoped>
@@ -78,37 +107,56 @@ const projects = ref(projectsData)
   gap: 2rem;
 }
 
+/* Skeletons & Media wrappers */
 .project-video-wrapper {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background-color: var(--border-color);
+  background-color: var(--border-color); /* Default gray fill */
   border-radius: var(--border-radius);
   overflow: hidden;
+  position: relative;
 }
 
-.video-skeleton, .er-diagram-skeleton {
+.er-diagram-wrapper {
+  width: 100%;
+  min-height: 200px; /* Base height for skeleton */
+  margin-top: 1rem;
+  background-color: var(--border-color); /* Default gray fill */
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  position: relative;
+}
+
+.project-media, .project-er {
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--border-color);
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.er-diagram-skeleton {
-  height: 200px;
-  margin-top: 1rem;
-  border-radius: var(--border-radius);
+/* Specific object-fit for ER diagrams so they don't get cropped */
+.project-er {
+  object-fit: contain;
+  background-color: var(--bg-secondary);
 }
 
-.skeleton-text {
-  font-size: 0.8rem;
-  letter-spacing: 2px;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  font-weight: 600;
+.project-video-wrapper.is-loaded,
+.er-diagram-wrapper.is-loaded {
+  background-color: transparent;
 }
 
+.project-video-wrapper.is-loaded .project-media,
+.er-diagram-wrapper.is-loaded .project-er {
+  opacity: 1;
+}
+
+.project-video-wrapper.is-error .project-media,
+.er-diagram-wrapper.is-error .project-er {
+  display: none; /* Hide broken image icon, leaving the gray background */
+}
+
+/* Content */
 .project-title {
   font-size: 1.75rem;
   margin-bottom: 1rem;

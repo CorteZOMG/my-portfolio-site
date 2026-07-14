@@ -1,15 +1,17 @@
 {
   "about": {
     "title": "About Me",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    "description": "I am a Software Engineering graduate from Khmelnytskyi Polytechnic College with hands-on experience in web development (Laravel, Vue.js).\n\nI completed a 2-month apprenticeship (Snotor) under mentorship of a senior developer. I am highly proficient in English (B2 level), allowing me to seamlessly collaborate in international teams.\n\nMy core focus is architecting modern, high-performance software solutions."
   },
   "skills": {
     "title": "Skills",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    "description": "Here is a breakdown of my technical stack and tools I use to build applications."
   },
   "projects": {
     "title": "Projects",
-    "description": "A selection of my recent works."
+    "description": "A selection of my recent works.",
+    "architecture": "Architecture",
+    "dbSchema": "Database Schema"
   },
   "language": {
     "en": "English",
