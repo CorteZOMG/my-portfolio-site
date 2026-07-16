@@ -21,11 +21,6 @@
       <slot />
     </main>
 
-    <footer class="footer">
-      <div class="container">
-        <p>&copy; {{ new Date().getFullYear() }} Artem Lychak.</p>
-      </div>
-    </footer>
   </div>
 </template>
 

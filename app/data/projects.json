@@ -1,11 +1,11 @@
 [
   {
-    "id": "zakhyst-khm",
+    "id": "vetspace",
     "en": {
       "title": "Vetspace - Volunteer Organization Platform",
       "description": "A comprehensive, multilingual corporate website and CMS built for a volunteer organization. Developed under the mentorship of a team lead, focusing on scalable architecture and modular content management.",
       "architecture": "Laravel MVC with Blade templates. Features a custom CMS for managing dynamic content such as news, team members, and partners. Utilizes a robust localization system for English and Ukrainian languages.",
-      "dbSchema": "Core entities include Services, Team Members, News Articles, Partners, and Hero Banners. Features advanced schema designs like polymorphic translations, soft deletes, and specialized columns for tracking image variants (mobile/desktop) and video paths.",
+      "dbSchema": "Because the platform is primarily a read-heavy CMS, I avoided unnecessary JOIN operations by keeping the content tables intentionally flat. For example, instead of building a complex relational table for article image galleries, I utilized a JSON data type (`gallery_images`). This allowed me to pull an article and its entire image gallery in a single, lightning-fast database query, mapping the JSON directly to the Blade templates using Laravel's Eloquent attribute casting. While only the News Articles table is shown in the diagram, almost every piece of content available on the website is manageable through similar independent tables.",
       "highlights": [
         "Custom CMS with role-based access",
         "Multilingual content architecture",
@@ -17,7 +17,7 @@
       "title": "Vetspace - Платформа для волонтерської організації",
       "description": "Комплексний багатомовний корпоративний вебсайт та CMS для волонтерської організації. Розроблено під керівництвом team lead'а з фокусом на масштабовану архітектуру та модульне управління контентом.",
       "architecture": "Laravel MVC з шаблонізатором Blade. Містить кастомну CMS для управління динамічним контентом, таким як новини, члени команди та партнери. Використовує надійну систему локалізації для англійської та української мов.",
-      "dbSchema": "Основні сутності включають: Services, Team Members, News Articles, Partners та Hero Banners. Використовуються складні структури БД: поліморфні переклади, м'яке видалення (soft deletes) та спеціалізовані колонки для відстеження варіантів зображень (мобільні/десктопні) і шляхів до відео.",
+      "dbSchema": "Оскільки платформа є переважно CMS з великою кількістю запитів на читання, я уникнув непотрібних операцій JOIN, залишивши таблиці контенту навмисно пласкими. Наприклад, замість створення складної реляційної таблиці для галерей зображень, я використав тип даних JSON (`gallery_images`). Це дозволило отримувати статтю та всю її галерею одним блискавично швидким запитом до бази даних, маплячи JSON безпосередньо у шаблони Blade за допомогою кастингу атрибутів Eloquent. Хоча на діаграмі показана лише таблиця Новин, майже весь контент на сайті управляється через подібні незалежні таблиці.",
       "highlights": [
         "Кастомна CMS з доступом на основі ролей",
         "Багатомовна архітектура контенту",

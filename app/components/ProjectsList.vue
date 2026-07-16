@@ -10,13 +10,16 @@
         <div class="project-item" v-for="(project, index) in projects" :key="project.id">
           
           <div class="project-video-wrapper" :class="{ 'is-loaded': loadedMedia[project.id], 'is-error': mediaErrors[project.id] }">
-            <img 
-              :src="`/videos/${project.id}-demo.gif`" 
-              :alt="`${project.title} Demo`"
+            <video 
+              :src="`/videos/${project.id}-demo.mp4`" 
               class="project-media"
-              @load="setLoaded(project.id, 'media')"
+              autoplay
+              loop
+              muted
+              playsinline
+              @loadeddata="setLoaded(project.id, 'media')"
               @error="setError(project.id, 'media')"
-            />
+            ></video>
           </div>
           
           <div class="project-content">
