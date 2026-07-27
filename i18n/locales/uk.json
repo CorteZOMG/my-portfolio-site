@@ -11,7 +11,9 @@
     "title": "Проєкти",
     "description": "Огляд моїх нещодавніх робіт.",
     "architecture": "Архітектура",
-    "dbSchema": "Схема БД"
+    "dbSchema": "Схема БД",
+    "showER": "Переглянути ER-діаграму",
+    "hideER": "Сховати ER-діаграму"
   },
   "language": {
     "en": "English",

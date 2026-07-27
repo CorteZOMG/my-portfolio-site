@@ -11,7 +11,9 @@
     "title": "Projects",
     "description": "A selection of my recent works.",
     "architecture": "Architecture",
-    "dbSchema": "Database Schema"
+    "dbSchema": "Database Schema",
+    "showER": "View ER Diagram",
+    "hideER": "Hide ER Diagram"
   },
   "language": {
     "en": "English",
