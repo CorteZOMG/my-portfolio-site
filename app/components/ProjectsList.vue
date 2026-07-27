@@ -34,15 +34,11 @@
               <div class="detail-block">
                 <h4>{{ $t('projects.dbSchema') }}</h4>
                 <p>{{ project[locale].dbSchema }}</p>
-                <div class="er-diagram-wrapper" :class="{ 'is-loaded': loadedER[project.id], 'is-error': erErrors[project.id] }">
-                  <img 
-                    :src="`/images/${project.id}-er.png`" 
-                    :alt="`${project[locale].title} ER Diagram`"
-                    class="project-er"
-                    @load="setLoaded(project.id, 'er')"
-                    @error="setError(project.id, 'er')"
-                  />
-                </div>
+                
+                <button class="toggle-er-btn" @click="openER(project.id)">
+                  <span class="icon">⤢</span>
+                  {{ $t('projects.showER') }}
+                </button>
               </div>
             </div>
 
@@ -56,6 +52,16 @@
       </div>
     </div>
   </section>
+
+  <!-- Fullscreen ER Diagram Lightbox -->
+  <Transition name="fade">
+    <div v-if="activeER" class="er-lightbox" @click="closeER">
+      <div class="er-lightbox-content" @click.stop>
+        <button class="er-lightbox-close" @click="closeER">×</button>
+        <img :src="`/images/${activeER}-er.png`" alt="ER Diagram Fullscreen" class="er-lightbox-img" />
+      </div>
+    </div>
+  </Transition>
 </template>
 
 <script setup>
@@ -69,17 +75,24 @@ const projects = ref(projectsData)
 // Track loading state by project ID
 const loadedMedia = ref({})
 const mediaErrors = ref({})
-const loadedER = ref({})
-const erErrors = ref({})
+const activeER = ref(null)
+
+const openER = (id) => {
+  activeER.value = id
+  document.body.style.overflow = 'hidden' // Prevent scrolling when modal is open
+}
+
+const closeER = () => {
+  activeER.value = null
+  document.body.style.overflow = ''
+}
 
 const setLoaded = (id, type) => {
   if (type === 'media') loadedMedia.value[id] = true
-  if (type === 'er') loadedER.value[id] = true
 }
 
 const setError = (id, type) => {
   if (type === 'media') mediaErrors.value[id] = true
-  if (type === 'er') erErrors.value[id] = true
 }
 </script>
 
@@ -113,49 +126,29 @@ const setError = (id, type) => {
 /* Skeletons & Media wrappers */
 .project-video-wrapper {
   width: 100%;
-  aspect-ratio: 16 / 9;
   background-color: var(--border-color); /* Default gray fill */
   border-radius: var(--border-radius);
   overflow: hidden;
   position: relative;
 }
 
-.er-diagram-wrapper {
+.project-media {
   width: 100%;
-  min-height: 200px; /* Base height for skeleton */
-  margin-top: 1rem;
-  background-color: var(--border-color); /* Default gray fill */
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  position: relative;
-}
-
-.project-media, .project-er {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  display: block;
   opacity: 0;
   transition: opacity 0.3s ease;
 }
 
-/* Specific object-fit for ER diagrams so they don't get cropped */
-.project-er {
-  object-fit: contain;
-  background-color: var(--bg-secondary);
-}
-
-.project-video-wrapper.is-loaded,
-.er-diagram-wrapper.is-loaded {
+.project-video-wrapper.is-loaded {
   background-color: transparent;
 }
 
-.project-video-wrapper.is-loaded .project-media,
-.er-diagram-wrapper.is-loaded .project-er {
+.project-video-wrapper.is-loaded .project-media {
   opacity: 1;
 }
 
-.project-video-wrapper.is-error .project-media,
-.er-diagram-wrapper.is-error .project-er {
+.project-video-wrapper.is-error .project-media {
   display: none; /* Hide broken image icon, leaving the gray background */
 }
 
@@ -191,6 +184,32 @@ const setError = (id, type) => {
   color: var(--text-primary);
 }
 
+.toggle-er-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  text-decoration: none;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+}
+
+.toggle-er-btn:hover {
+  background: var(--bg-secondary);
+}
+
+.toggle-er-btn .icon {
+  font-family: monospace;
+  font-weight: bold;
+}
+
 .project-tags {
   display: flex;
   flex-wrap: wrap;
@@ -204,5 +223,64 @@ const setError = (id, type) => {
   border-radius: 20px;
   font-size: 0.8rem;
   border: 1px solid var(--border-color);
+}
+
+/* Lightbox Styles */
+.er-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  cursor: zoom-out;
+  padding: 2rem;
+}
+
+.er-lightbox-content {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: default;
+}
+
+.er-lightbox-img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  background-color: var(--bg-primary); /* Solid background for transparent PNGs */
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.er-lightbox-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Fade Transition */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>
