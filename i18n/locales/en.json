@@ -1,7 +1,9 @@
 {
   "about": {
+    "name": "Artem Lychak",
+    "role": "Software Engineer",
     "title": "About Me",
-    "description": "I am a Software Engineering graduate from Khmelnytskyi Polytechnic College with hands-on experience in web development (Laravel, Vue.js).\n\nI completed a 2-month apprenticeship (Snotor) under mentorship of a senior developer. I am highly proficient in English (B2 level), allowing me to seamlessly collaborate in international teams.\n\nMy core focus is architecting modern, high-performance software solutions."
+    "description": "I am a Software Engineering graduate from Khmelnytskyi Polytechnic College with hands-on experience in full-stack web development (Laravel, Vue.js).\n\nMy career began with an engineering apprenticeship at Snotor under senior mentorship, which I subsequently transitioned into working as a Freelance Software Engineer building custom, high-performance web applications. I am highly proficient in English (B2 level), allowing me to seamlessly collaborate in international teams.\n\nMy core focus is architecting scalable, modern software solutions with clean code and optimized databases."
   },
   "skills": {
     "title": "Skills",
